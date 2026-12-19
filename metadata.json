@@ -1,0 +1,6 @@
+{
+  "name": "HUY CALISXX",
+  "description": "Master Your Body – Master Your Strength. Nền tảng tập luyện Calisthenics toàn diện với mô hình 3D cơ bắp tương tác, lộ trình 4 cấp độ, kỹ năng progression, lịch tập cá nhân, theo dõi tiến độ, dinh dưỡng, cộng đồng, thử thách, quản trị Admin và AI Coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

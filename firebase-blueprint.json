@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe athletic profile settings and progression state for a HUY CALISXX member (no PII email).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "age": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "Elite"] },
+        "goal": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "xp": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "privacyPublic": { "type": "boolean" },
+        "favorites": { "type": "array", "description": "Up to 50 saved exercise IDs" },
+        "completedSkills": { "type": "array", "description": "Up to 80 completed skill progression step IDs" },
+        "completedChallenges": { "type": "array", "description": "Up to 40 completed challenge IDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "level", "goal", "xp", "streakDays", "privacyPublic", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing user email and private preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public safe XP ranking entry for challenges leaderboard.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "Elite"] },
+        "xp": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "level", "xp", "streakDays", "updatedAt"]
+    },
+    "WorkoutPlan": {
+      "title": "WorkoutPlan",
+      "description": "Weekly calisthenics training day configured by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dayOfWeek": { "type": "string", "enum": ["T2", "T3", "T4", "T5", "T6", "T7", "CN"] },
+        "focus": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "items": { "type": "array", "description": "Up to 20 exercises scheduled for this day" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dayOfWeek", "focus", "items", "completed", "createdAt", "updatedAt"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed workout history entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dayOfWeek": { "type": "string", "maxLength": 16 },
+        "durationMin": { "type": "number" },
+        "totalSets": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "durationMin", "totalSets", "xpEarned", "createdAt"]
+    },
+    "ProgressRecord": {
+      "title": "ProgressRecord",
+      "description": "Body measurements and calisthenics max reps/hold record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateLabel": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "weightKg": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "armCm": { "type": "number" },
+        "bodyFatPct": { "type": "number" },
+        "maxPushUp": { "type": "number" },
+        "maxPullUp": { "type": "number" },
+        "maxDip": { "type": "number" },
+        "plankSec": { "type": "number" },
+        "lSitSec": { "type": "number" },
+        "handstandSec": { "type": "number" },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateLabel", "weightKg", "maxPushUp", "maxPullUp", "maxDip", "plankSec", "lSitSec", "handstandSec", "createdAt"]
+    },
+    "NutritionLog": {
+      "title": "NutritionLog",
+      "description": "Daily hydration and macronutrient intake log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "minLength": 8, "maxLength": 16, "pattern": "^[0-9\\-]+$" },
+        "waterMl": { "type": "number" },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "waterMl", "calories", "proteinG", "carbsG", "fatG", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Shared post inside the HUY CALISXX community feed.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "group": { "type": "string", "enum": ["Người mới", "Muscle Up", "Planche", "Front Lever", "Handstand", "Street Workout VN"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 4, "maxLength": 1500 },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "flagged", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "group", "title", "body", "likesCount", "commentsCount", "status", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a community post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "text", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User-submitted report against a community post or comment.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "postId", "reason", "status", "createdAt"]
+    },
+    "CatalogItem": {
+      "title": "CatalogItem",
+      "description": "Admin-managed custom exercise, article, program, or challenge.",
+      "type": "object",
+      "properties": {
+        "itemType": { "type": "string", "enum": ["exercise", "article", "challenge", "program"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "difficulty": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemType", "title", "category", "summary", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner-isolated athletic profile and training state."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "UserPrivateInfo" },
+      "description": "Isolated PII email record readable only by owner or admin."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "LeaderboardEntry" },
+      "description": "Public safe XP leaderboard entries without PII."
+    },
+    "/workoutPlans/{planId}": {
+      "schema": { "$ref": "WorkoutPlan" },
+      "description": "User-owned weekly workout plans."
+    },
+    "/workoutLogs/{logId}": {
+      "schema": { "$ref": "WorkoutLog" },
+      "description": "User-owned workout completion logs."
+    },
+    "/progressRecords/{recordId}": {
+      "schema": { "$ref": "ProgressRecord" },
+      "description": "User-owned body metric and max rep progress history."
+    },
+    "/nutritionLogs/{logId}": {
+      "schema": { "$ref": "NutritionLog" },
+      "description": "User-owned daily hydration and nutrition logs."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "CommunityPost" },
+      "description": "Community posts with moderated status."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "PostComment" },
+      "description": "Comments under a community post."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "ModerationReport" },
+      "description": "Moderation reports submitted by members for admin review."
+    },
+    "/catalogItems/{itemId}": {
+      "schema": { "$ref": "CatalogItem" },
+      "description": "Admin-managed exercises, articles, challenges, and programs."
+    }
+  }
+}
